@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Will you be my Valentine? 💌</title>
+  <link rel="stylesheet" href="/css/landing.css" />
+</head>
+<body>
+  <div class="hearts-bg" aria-hidden="true"></div>
+
+  <main class="container">
+    <h1 class="question" id="question"></h1>
+    <div class="buttons" id="buttons">
+      <button type="button" class="btn btn-yes" id="btnYes">Yes</button>
+      <button type="button" class="btn btn-no" id="btnNo">No</button>
+    </div>
+  </main>
+
+  <canvas id="confetti" aria-hidden="true"></canvas>
+
+  <!-- Confirmation modal: "Just checking… is that a yes?" -->
+  <div class="modal-overlay" id="confirmModal" hidden aria-modal="true" aria-labelledby="confirmModalTitle" role="dialog">
+    <div class="modal-card">
+      <p class="modal-text" id="confirmModalTitle">Just checking… is that a yes? 💕</p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-modal-yes" id="confirmYes">Yes 😊</button>
+        <button type="button" class="btn btn-modal-think" id="confirmThink">Let me think</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/js/landing.js"></script>
+</body>
+</html>

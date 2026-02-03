@@ -1,0 +1,260 @@
+/* Valentine Landing - Soft pastel theme */
+
+:root {
+  --bg: #fff5f7;
+  --bg-alt: #ffe4ec;
+  --primary: #e91e63;
+  --primary-light: #f8bbd9;
+  --text: #4a1942;
+  --text-muted: #8b5a7a;
+  --yes-btn: #c2185b;
+  --no-btn: #b0bec5;
+  --heart: #ff4081;
+  --shadow: rgba(233, 30, 99, 0.2);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: clamp(14px, 2.5vw, 18px);
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  overflow-x: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+/* Floating hearts background */
+.hearts-bg {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.hearts-bg::before,
+.hearts-bg::after {
+  content: '';
+  position: absolute;
+  width: 200%;
+  height: 200%;
+  left: -50%;
+  top: -50%;
+  background:
+    radial-gradient(circle at 20% 30%, var(--bg-alt) 0%, transparent 40%),
+    radial-gradient(circle at 80% 70%, var(--primary-light) 0%, transparent 40%);
+  animation: bgPulse 8s ease-in-out infinite;
+}
+
+@keyframes bgPulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.85; transform: scale(1.02); }
+}
+
+.heart-float {
+  position: absolute;
+  font-size: 1.2rem;
+  opacity: 0.4;
+  animation: floatUp 12s linear infinite;
+  color: var(--heart);
+}
+
+@keyframes floatUp {
+  0% {
+    transform: translateY(100vh) rotate(0deg);
+    opacity: 0;
+  }
+  10% { opacity: 0.4; }
+  90% { opacity: 0.3; }
+  100% {
+    transform: translateY(-20vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+/* Main content */
+.container {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  padding: 2rem;
+  max-width: 90vw;
+}
+
+.question {
+  font-size: clamp(1.5rem, 5vw, 2.5rem);
+  font-weight: 600;
+  margin: 0 0 2.5rem;
+  min-height: 1.4em;
+  color: var(--text);
+}
+
+.question .cursor {
+  display: inline-block;
+  width: 0.15em;
+  height: 1em;
+  background: var(--primary);
+  margin-left: 2px;
+  vertical-align: text-bottom;
+  animation: blink 0.8s step-end infinite;
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: center;
+  align-items: center;
+}
+
+.btn {
+  padding: 0.85rem 2rem;
+  font-size: 1.15rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  position: relative;
+  min-width: 120px;
+}
+
+.btn:focus {
+  outline: 2px solid var(--primary);
+  outline-offset: 4px;
+}
+
+.btn-yes {
+  background: linear-gradient(135deg, var(--yes-btn), var(--primary));
+  color: #fff;
+  box-shadow: 0 4px 20px var(--shadow);
+}
+
+.btn-yes:hover {
+  transform: scale(1.05);
+  box-shadow: 0 6px 28px var(--shadow);
+}
+
+.btn-yes:active {
+  transform: scale(0.98);
+}
+
+.btn-no {
+  background: var(--no-btn);
+  color: #fff;
+  pointer-events: none; /* Only movement via JS; no direct click */
+}
+
+.btn-no-spacer {
+  display: inline-block;
+  vertical-align: middle;
+}
+
+.btn-no.moveable {
+  pointer-events: auto;
+  position: fixed;
+  transition: left 0.15s ease-out, top 0.15s ease-out;
+}
+
+/* Confirmation modal: "Just checking… is that a yes?" */
+.modal-open {
+  overflow: hidden;
+}
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background: rgba(74, 25, 66, 0.25);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  animation: modalFadeIn 0.3s ease-out;
+}
+
+/* Keep modal hidden until Yes is clicked (hidden attribute can be overridden by display: flex) */
+.modal-overlay[hidden] {
+  display: none !important;
+}
+
+@keyframes modalFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.modal-card {
+  background: var(--bg);
+  border-radius: 20px;
+  padding: 2rem;
+  max-width: 340px;
+  width: 100%;
+  box-shadow: 0 12px 40px rgba(74, 25, 66, 0.2);
+  text-align: center;
+  animation: modalSlideIn 0.35s ease-out;
+}
+
+@keyframes modalSlideIn {
+  from { opacity: 0; transform: scale(0.96) translateY(8px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.modal-text {
+  margin: 0 0 1.5rem;
+  font-size: 1.2rem;
+  font-weight: 500;
+  color: var(--text);
+  line-height: 1.4;
+}
+
+.modal-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.btn-modal-yes {
+  background: linear-gradient(135deg, var(--yes-btn), var(--primary));
+  color: #fff;
+}
+
+.btn-modal-yes:hover {
+  transform: scale(1.03);
+}
+
+.btn-modal-think {
+  background: var(--no-btn);
+  color: #fff;
+}
+
+.btn-modal-think:hover {
+  background: #90a4ae;
+  transform: scale(1.02);
+}
+
+/* Confetti canvas */
+#confetti {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 100;
+}
