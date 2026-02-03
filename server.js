@@ -213,7 +213,8 @@ function broadcastToAdmin(event, data) {
 }
 
 const PORT = process.env.PORT || 3000;
-server.listen(PORT, () => {
+
+server.listen(PORT, '0.0.0.0', () => {
   if (process.env.NODE_ENV !== 'production') {
     console.log(`Valentine running at http://localhost:${PORT} (Admin: /admin)`);
   }
